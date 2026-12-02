@@ -5,12 +5,6 @@ export const messages = {
   app: {
     name: 'workBridge',
   },
-  health: {
-    label: 'バックエンド接続',
-    checking: '確認中',
-    ok: '正常',
-    error: '接続できません',
-  },
   common: {
     close: '閉じる',
     detail: '詳細',

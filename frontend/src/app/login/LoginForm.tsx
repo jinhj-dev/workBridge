@@ -42,8 +42,9 @@ function toFormError(error: unknown): string {
 
 export function LoginForm() {
   const { status, user, login } = useAuth();
-  const [empId, setEmpId] = useState('');
-  const [password, setPassword] = useState('');
+  // ポートフォリオ公開用。デモアカウントの環境変数があれば入力済みにする(未設定なら空欄)
+  const [empId, setEmpId] = useState(process.env.NEXT_PUBLIC_DEMO_EMP_ID ?? '');
+  const [password, setPassword] = useState(process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? '');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);

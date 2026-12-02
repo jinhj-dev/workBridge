@@ -80,6 +80,32 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+describe('LoginForm デモ用の初期値', () => {
+  it('shouldPrefillAndSubmitDemoCredentialsWhenDemoEnvIsSet', async () => {
+    vi.stubEnv('NEXT_PUBLIC_DEMO_EMP_ID', '00001');
+    vi.stubEnv('NEXT_PUBLIC_DEMO_PASSWORD', 'demo-pass1');
+    const fetchMock = mockApi({ '/auth/login': () => json(200, { accessToken: 'a', user }) });
+    const ui = await renderForm();
+
+    expect(screen.getByLabelText(t.empId)).toHaveValue('00001');
+    expect(screen.getByLabelText(t.password)).toHaveValue('demo-pass1');
+
+    await ui.click(screen.getByRole('button', { name: t.submit }));
+
+    const [[, init]] = callsTo(fetchMock, '/auth/login');
+    expect(JSON.parse(String(init?.body))).toEqual({ empId: '00001', password: 'demo-pass1' });
+  });
+
+  it('shouldLeaveFieldsEmptyWhenDemoEnvIsUnset', async () => {
+    mockApi();
+    await renderForm();
+
+    expect(screen.getByLabelText(t.empId)).toHaveValue('');
+    expect(screen.getByLabelText(t.password)).toHaveValue('');
+  });
 });
 
 describe('LoginForm 入力検証', () => {
