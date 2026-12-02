@@ -30,6 +30,7 @@
     "db:e2e-users-cleanup": "tsx prisma/e2e-users-cleanup.ts",
     "db:e2e-leaves-reset": "tsx prisma/e2e-leaves-reset.ts",
     "db:sample-attendance": "tsx prisma/sample-attendance.ts",
+    "db:sample-leaves": "tsx prisma/sample-leaves.ts",
     "db:sample-users": "tsx prisma/sample-users.ts",
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
