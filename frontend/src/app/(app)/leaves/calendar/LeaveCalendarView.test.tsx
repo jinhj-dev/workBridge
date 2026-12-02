@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { LeaveCalendarItem, LeaveCalendarResponse } from '@/lib/api/types';
 import { formatDateLabel } from '@/lib/leave-calendar';
 import { messages } from '@/messages/ja';
@@ -146,6 +146,12 @@ describe('LeaveCalendarView 検索条件とAPI呼び出し(FC-06)', () => {
   });
 
   it('shouldPushMonthParamAndRefetchWhenNextMonthClicked', async () => {
+    // 移動先が当月だと month を省略するため、当日を 2026-11 に固定する(タイマーは実時間のまま)
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-15T03:00:00Z'));
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     mockApi();
     const ui = renderView('month=2026-11');
     await waitFor(() => expect(calendarPaths()).toHaveLength(1));
