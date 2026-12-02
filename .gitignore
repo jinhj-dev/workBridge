@@ -27,6 +27,7 @@ Thumbs.db
 
 # ツールのローカル状態
 .omc/
+.vercel/
 .claude/settings.local.json
 
 # テスト(Playwright)の出力
